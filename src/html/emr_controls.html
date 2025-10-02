@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EMR Controls</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        async function callLambda(action) {
+            const clusterId = document.getElementById('cluster_id').value;
+            let payload = { cluster_id: clusterId, action: action };
+
+            if (action === 'submit_job') {
+                payload.script_location = document.getElementById('script_location').value;
+                payload.step_name = "Spark WordCount";
+            }
+
+            const response = await fetch('YOUR_API_GATEWAY_ENDPOINT', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+            document.getElementById('output').textContent = JSON.stringify(result, null, 2);
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>EMR Cluster Controls</h2>
+        <label>Cluster ID:
+            <input type="text" id="cluster_id" placeholder="j-XXXXXXXXXXXXX">
+        </label>
+        <label>Spark Script S3 Path (for Word Count):
+            <input type="text" id="script_location" placeholder="s3://your-bucket/scripts/wordcount.py">
+        </label>
+        <button onclick="callLambda('start')">Start Cluster</button>
+        <button onclick="callLambda('stop')">Stop Cluster</button>
+        <button onclick="callLambda('submit_job')">Run Word Count</button>
+        <pre id="output"></pre>
+        <footer>
+            Made with love ❤️ by Alex Mercado
+        </footer>
+    </div>
+</body>
+</html>

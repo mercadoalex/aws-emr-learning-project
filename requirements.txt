@@ -1,0 +1,8 @@
+boto3
+botocore
+pandas
+numpy
+pyarrow
+awscli
+requests
+jsonschema

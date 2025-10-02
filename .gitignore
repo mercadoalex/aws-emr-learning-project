@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.env
+.env
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Lambda package and zip files
+lambda_package/
+lambda_function.zip
+
+# VS Code
+.vscode/
+
+# MacOS
+.DS_Store
+
+# AWS credentials (never commit!)
+.aws/
+
+# Logs
+*.log
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Temporary files
+*.tmp
+*.bak
+
+# IDE settings
+.idea/

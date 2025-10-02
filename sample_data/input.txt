@@ -1,0 +1,10 @@
+Hello world this is a test file.
+This file is used for word count demonstration.
+Word count is a common example in big data processing.
+Hello world again.
+Big data is powerful.
+Spark and Hadoop are popular big data tools.
+This file contains several words for counting.
+Counting words is easy with Spark.
+Hello world hello world.
+This was made by Alex Mercado.  

@@ -18,7 +18,6 @@ aws-emr-learning-project
 │   ├── s3/
 │   │   ├── create_s3_bucket.py        # Create S3 bucket
 │   │   ├── set_s3_permissions.py      # Set S3 bucket/object permissions
-│   │   └── wordcount.py               # Spark word count script (to upload to S3)
 │   ├── subnet/
 │   │   └── create_subnet.py           # Create subnet in VPC
 │   ├── vpc/
@@ -27,6 +26,8 @@ aws-emr-learning-project
 ├── src
 │   ├── lambda/
 │   │   └── lambda_function.py         # AWS Lambda function to submit jobs and stop EMR clusters
+│   ├── s3/
+│   │   └── wordcount.py               # Spark word count script (to upload to S3)
 │   └── html/
 │       ├── emr_controls.html          # HTML page to control EMR via Lambda/API Gateway
 │       └── styles.css                 # CSS for the HTML page
@@ -40,6 +41,7 @@ aws-emr-learning-project
 │   └── architecture_diagram.md        # Visual representation of the project architecture
 ├── requirements.txt                   # Python dependencies for the project
 ├── setup_project.sh                   # Shell script to automate infrastructure setup
+├── destroy_project.sh                 # Shell script to teardown all resources
 ├── README.md                          # Documentation for the project
 ```
 
